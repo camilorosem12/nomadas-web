@@ -224,7 +224,7 @@ const ogImage = await getImage({ src: retrato, width: 1200, format: 'jpg' });
       <section class="section music" id="music" aria-labelledby="music-t">
         <div class="music-side">
           <h2 class="display" id="music-t"><span class="mask"><span data-reveal-line>Music</span></span></h2>
-          <p class="music-intro">Mixes de una hora, grabados como suenan en la cabina. Melodías largas que terminan en peak time.</p>
+          <p class="music-intro">Temas y remixes de Nómadas, del melodic techno al peak time.</p>
           <ul class="platforms">
             {platforms.map((p) => <li><a class="arrow-link" href={p.url} target="_blank" rel="noopener">{p.label}</a></li>)}
           </ul>
@@ -237,9 +237,7 @@ const ogImage = await getImage({ src: retrato, width: 1200, format: 'jpg' });
                   <span class="mix-n mono">{m.n}</span>
                   <span class="mix-body">
                     <span class="mix-title">{m.title}</span>
-                    <span class="mix-meta mono">
-                      {m.kind} <span>{m.bpm} BPM</span> <span>{m.length}</span>
-                    </span>
+                    <span class="mix-meta mono">{m.credit}</span>
                     <svg class="wave" viewBox="0 0 288 32" preserveAspectRatio="none" aria-hidden="true">
                       {wave(m.title).map((v, i) => (
                         <rect x={i * 4} y={16 - v * 16} width="2" height={v * 32} style={`--i:${i}`} />

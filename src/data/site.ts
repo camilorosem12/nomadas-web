@@ -61,19 +61,18 @@ export const liveSets: {
   { venue: 'B2B hasta el amanecer', place: 'Club — Córdoba', date: '30.11.2025', length: '4 h 40 min', light: 'madrugada', image: 'madrugada', url: 'https://www.youtube.com/' },
 ];
 
-// Music: mixes y releases
+// Music: temas de Nómadas. "credit" es la línea chica debajo del título.
+// url: pegá acá el link de SoundCloud / Spotify de cada tema.
 export const music: {
   n: string;
   title: string;
-  kind: string;
-  bpm: string;
-  length: string;
+  credit: string;
   url: string;
 }[] = [
-  { n: '04', title: 'Deriva', kind: 'Mix — Melodic techno', bpm: '124', length: '62:14', url: 'https://soundcloud.com/' },
-  { n: '03', title: 'Horizonte de sucesos', kind: 'Mix — Peak time', bpm: '132', length: '58:40', url: 'https://soundcloud.com/' },
-  { n: '02', title: 'Ruta 2, 5 a.m.', kind: 'Mix — Melodic techno', bpm: '126', length: '71:02', url: 'https://soundcloud.com/' },
-  { n: '01', title: 'Sin lugar fijo', kind: 'Mix — Melodic / Peak', bpm: '128', length: '64:55', url: 'https://soundcloud.com/' },
+  { n: '01', title: 'Time for Magic', credit: 'Nómadas', url: 'https://soundcloud.com/' },
+  { n: '02', title: 'Bang Bang', credit: 'Nómadas feat. Mad Lads', url: 'https://soundcloud.com/' },
+  { n: '03', title: 'Pump Up the Stereo', credit: 'Nómadas', url: 'https://soundcloud.com/' },
+  { n: '04', title: 'I Want to Kill Everybody', credit: 'Skrillex — Nómadas remix', url: 'https://soundcloud.com/' },
 ];
 
 export const platforms = [
