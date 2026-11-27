@@ -1,0 +1,46 @@
+---
+// Logo oficial de Nómadas vectorizado desde el PNG original.
+// Cada fragmento es un <path> propio para poder animarlo por separado.
+import logo from '../data/logo.json';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+const [vx, vy, vw, vh] = logo.vb;
+const cx = vx + vw / 2;
+// Semilla fija: el desarme es siempre el mismo, no aleatorio en cada carga
+const rand = (i: number) => {
+  const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453;
+  return x - Math.floor(x);
+};
+---
+
+<svg
+  class:list={['logo', className]}
+  viewBox={`${vx} ${vy} ${vw} ${vh}`}
+  role="img"
+  aria-label="Nómadas"
+  data-logo
+>
+  <defs>
+    <linearGradient id="leak" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#7B2CFF" />
+      <stop offset="1" stop-color="#D63AF9" />
+    </linearGradient>
+  </defs>
+  <g fill="currentColor" fill-rule="evenodd">
+    {
+      logo.frags.map((f, i) => (
+        <path
+          d={f.d}
+          data-frag
+          data-dx={((f.cx - cx) / cx).toFixed(3)}
+          data-r={(rand(i) * 2 - 1).toFixed(3)}
+          data-s={(rand(i + 99) * 2 - 1).toFixed(3)}
+          style={`transform-origin:${f.cx}px ${f.cy}px`}
+        />
+      ))
+    }
+  </g>
+</svg>

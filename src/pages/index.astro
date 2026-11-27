@@ -1,0 +1,372 @@
+---
+import '@fontsource-variable/jost';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '../styles/global.css';
+import { Image, getImage } from 'astro:assets';
+import Logo from '../components/Logo.astro';
+import { site, nav, tour, tourYear, liveSets, music, platforms, socials, recorrido, bio, type Photo } from '../data/site';
+
+import retrato from '../assets/img/retrato-bn.jpg';
+import cabinaBn from '../assets/img/cabina-bn.jpg';
+import club from '../assets/img/club.jpg';
+import madrugada from '../assets/img/madrugada.jpg';
+import terraza from '../assets/img/terraza.jpg';
+import atardecer from '../assets/img/atardecer.jpg';
+
+const photos: Record<Photo, ImageMetadata> = {
+  'retrato-bn': retrato,
+  'cabina-bn': cabinaBn,
+  club,
+  madrugada,
+  terraza,
+  atardecer,
+};
+
+// Foto que aparece al pasar el mouse por una fecha, según la luz del lugar
+const lightPhoto = { atardecer: terraza, club, madrugada };
+const hoverSrc: Record<string, string> = {};
+for (const [k, img] of Object.entries(lightPhoto)) {
+  hoverSrc[k] = (await getImage({ src: img, width: 520, format: 'webp' })).src;
+}
+const lightLabel = { atardecer: 'Atardecer', club: 'Club', madrugada: 'Madrugada' };
+
+// Forma de onda fija por mix (decorativa pero estable: siempre igual para el mismo título)
+const wave = (seed: string, n = 72) => {
+  let h = 0;
+  for (const c of seed) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return Array.from({ length: n }, (_, i) => {
+    h = (h * 1664525 + 1013904223) >>> 0;
+    const env = 0.35 + 0.65 * Math.sin((i / n) * Math.PI) ** 0.6;
+    return Math.max(0.12, env * (0.45 + (h / 2 ** 32) * 0.55));
+  });
+};
+
+const next = tour.find((t) => t.status === 'tickets');
+const [featured, ...restSets] = liveSets;
+const ogImage = await getImage({ src: retrato, width: 1200, format: 'jpg' });
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nómadas — Melodic techno / Peak time — Buenos Aires</title>
+    <meta name="description" content={site.description} />
+    <meta name="theme-color" content="#0A0A0B" />
+    <meta property="og:title" content="Nómadas" />
+    <meta property="og:description" content={site.description} />
+    <meta property="og:image" content={new URL(ogImage.src, Astro.site).href} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#tour">Saltar al contenido</a>
+
+    <header class="hdr" data-hdr>
+      <a class="hdr-logo" href="#top" aria-label="Nómadas, inicio">
+        <img src="/logo.svg" alt="" width="906" height="182" />
+      </a>
+      <nav class="hdr-nav" aria-label="Principal">
+        {nav.map((l) => <a href={l.href}>{l.label}</a>)}
+      </nav>
+      <p class="hdr-clock mono" aria-label="Hora en Buenos Aires">BUE <time data-clock>--:--</time></p>
+      <button class="hdr-menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn>
+        <span>Menú</span>
+      </button>
+    </header>
+
+    <div class="menu" id="menu" data-menu hidden>
+      <nav aria-label="Menú">
+        {
+          nav.map((l, i) => (
+            <a href={l.href} data-menu-link>
+              <span class="mono">0{i + 1}</span>
+              {l.label}
+            </a>
+          ))
+        }
+      </nav>
+      <p class="mono">{site.base} — {site.coords}</p>
+    </div>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero" id="top" data-hero>
+        <div class="hero-media" data-hero-media>
+          <Image
+            src={retrato}
+            alt="Los dos integrantes de Nómadas de perfil, en blanco y negro sobre fondo negro"
+            widths={[600, 896]}
+            sizes="(max-width: 900px) 100vw, 62vw"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+
+        <div class="hero-meta" data-hero-meta>
+          <p class="label">{site.tagline}</p>
+          <p class="label mono">{site.base}<br />{site.coords}</p>
+        </div>
+
+        <h1 class="hero-logo">
+          <span class="sr-only">Nómadas</span>
+          <Logo />
+        </h1>
+
+        <div class="hero-foot" data-hero-meta>
+          {
+            next && (
+              <a class="hero-next" href={next.url}>
+                <span class="label">Próxima fecha</span>
+                <span class="hero-next-line">
+                  <span class="mono">{next.date}</span>
+                  {next.venue}
+                </span>
+                <span class="arrow-link">Tickets</span>
+              </a>
+            )
+          }
+          <a class="hero-listen label" href="#music">Escuchar el último mix</a>
+        </div>
+      </section>
+
+      <!-- MARQUEE -->
+      <div class="marquee" aria-hidden="true" data-marquee>
+        <div class="marquee-track" data-marquee-track>
+          {
+            [0, 1].map(() => (
+              <div class="marquee-set">
+                {['Melodic techno', 'Peak time', 'Del atardecer al club', 'Buenos Aires', 'B2B'].map((w) => (
+                  <>
+                    <span>{w}</span>
+                    <i class="shard" />
+                  </>
+                ))}
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- RECORRIDO -->
+      <section class="recorrido" aria-labelledby="recorrido-t" data-recorrido>
+        <div class="recorrido-pin" data-recorrido-pin>
+          <div class="recorrido-head">
+            <h2 class="label" id="recorrido-t">Del atardecer al club</h2>
+            <p class="recorrido-clock mono" data-recorrido-clock aria-hidden="true">19:40</p>
+            <div class="recorrido-bar" aria-hidden="true"><span data-recorrido-bar></span></div>
+          </div>
+          <div class="recorrido-track" data-recorrido-track>
+            {
+              recorrido.map((r, i) => (
+                <article class={`stop stop--${r.light}`} data-stop>
+                  <div class="stop-img">
+                    <Image src={photos[r.image]} alt="" widths={[480, 900]} sizes="(max-width: 900px) 100vw, 40vw" />
+                  </div>
+                  <div class="stop-text">
+                    <p class="mono stop-time">{r.time}</p>
+                    <h3 class="stop-place">{r.place}</h3>
+                    <p class="stop-line">{r.line}</p>
+                    <p class="mono stop-n">0{i + 1} / 0{recorrido.length}</p>
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <!-- TOUR -->
+      <section class="section tour" id="tour" aria-labelledby="tour-t">
+        <div class="section-head">
+          <h2 class="display" id="tour-t"><span class="mask"><span data-reveal-line>Tour</span></span></h2>
+          <p class="label mono">{tourYear}<br />{String(tour.length).padStart(2, '0')} fechas</p>
+        </div>
+        <ol class="tour-list" data-tour>
+          {
+            tour.map((t) => (
+              <li class={`tour-row tour-row--${t.light}`} data-tour-row data-img={hoverSrc[t.light]}>
+                <span class="tour-date mono">
+                  {t.date}
+                  <span class="tour-day">{t.day}</span>
+                </span>
+                <span class="tour-city" title={t.cityFull}>{t.city}</span>
+                <span class="tour-venue">
+                  {t.venue}
+                  <span class="tour-cityfull">{t.cityFull}</span>
+                </span>
+                <span class="tour-light">
+                  <i class="shard" />
+                  {lightLabel[t.light]}
+                  <span class="mono">{t.hours}</span>
+                </span>
+                <span class="tour-cta">
+                  {t.status === 'tickets' ? (
+                    <a class="arrow-link" href={t.url}>Tickets</a>
+                  ) : (
+                    <span class="sold">Sold out</span>
+                  )}
+                </span>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="tour-follow" aria-hidden="true" data-tour-follow><img alt="" /></div>
+      </section>
+
+      <!-- MUSIC -->
+      <section class="section music" id="music" aria-labelledby="music-t">
+        <div class="music-side">
+          <h2 class="display" id="music-t"><span class="mask"><span data-reveal-line>Music</span></span></h2>
+          <p class="music-intro">Mixes de una hora, grabados como suenan en la cabina. Melodías largas que terminan en peak time.</p>
+          <ul class="platforms">
+            {platforms.map((p) => <li><a class="arrow-link" href={p.url} target="_blank" rel="noopener">{p.label}</a></li>)}
+          </ul>
+        </div>
+        <ol class="mixes">
+          {
+            music.map((m) => (
+              <li class="mix" data-reveal>
+                <a href={m.url} target="_blank" rel="noopener">
+                  <span class="mix-n mono">{m.n}</span>
+                  <span class="mix-body">
+                    <span class="mix-title">{m.title}</span>
+                    <span class="mix-meta mono">
+                      {m.kind} <span>{m.bpm} BPM</span> <span>{m.length}</span>
+                    </span>
+                    <svg class="wave" viewBox="0 0 288 32" preserveAspectRatio="none" aria-hidden="true">
+                      {wave(m.title).map((v, i) => (
+                        <rect x={i * 4} y={16 - v * 16} width="2" height={v * 32} style={`--i:${i}`} />
+                      ))}
+                    </svg>
+                  </span>
+                  <span class="mix-play label">Escuchar</span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <!-- LIVE SETS -->
+      <section class="section sets" id="live-sets" aria-labelledby="sets-t">
+        <div class="section-head">
+          <h2 class="display" id="sets-t"><span class="mask"><span data-reveal-line>Live Sets</span></span></h2>
+          <p class="label">Los shows que<br />nos definen</p>
+        </div>
+
+        <a class={`set set--featured set--${featured.light}`} href={featured.url} target="_blank" rel="noopener" data-set>
+          <div class="set-img" data-clip>
+            <Image src={photos[featured.image]} alt="" widths={[800, 1200]} sizes="(max-width: 900px) 100vw, 60vw" />
+          </div>
+          <div class="set-info">
+            <p class="mono set-date">{featured.date}</p>
+            <h3 class="set-venue">{featured.venue}</h3>
+            <p class="set-place">{featured.place}</p>
+            <p class="set-foot">
+              <span class="mono">{featured.length}</span>
+              <span class="arrow-link">Ver set</span>
+            </p>
+          </div>
+        </a>
+
+        <div class="sets-grid">
+          {
+            restSets.map((s) => (
+              <a class={`set set--${s.light}`} href={s.url} target="_blank" rel="noopener" data-set>
+                <div class="set-img" data-clip>
+                  <Image src={photos[s.image]} alt="" widths={[480, 800]} sizes="(max-width: 900px) 100vw, 33vw" />
+                </div>
+                <div class="set-info">
+                  <p class="mono set-date">{s.date}</p>
+                  <h3 class="set-venue">{s.venue}</h3>
+                  <p class="set-place">{s.place}</p>
+                  <p class="set-foot">
+                    <span class="mono">{s.length}</span>
+                    <span class="arrow-link">Ver set</span>
+                  </p>
+                </div>
+              </a>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- BIO -->
+      <section class="section bio" id="bio" aria-labelledby="bio-t">
+        <div class="bio-img" data-clip>
+          <Image
+            src={cabinaBn}
+            alt="Nómadas tocando B2B en la cabina, en blanco y negro"
+            widths={[600, 1000, 1400]}
+            sizes="(max-width: 900px) 100vw, 45vw"
+            data-bio-img
+          />
+        </div>
+        <div class="bio-text">
+          <p class="label">Bio</p>
+          <h2 class="bio-statement" id="bio-t">
+            {bio.statement.split('. ').map((l, i, a) => (
+              <span class="mask"><span data-reveal-line>{i < a.length - 1 ? `${l}.` : l}</span></span>
+            ))}
+          </h2>
+          {bio.paragraphs.map((p) => <p class="bio-p" data-reveal>{p}</p>)}
+          <dl class="facts" data-reveal>
+            {
+              bio.facts.map((f) => (
+                <div>
+                  <dt class="label">{f.k}</dt>
+                  <dd>{f.v}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="section contact" id="contact" aria-labelledby="contact-t">
+        <h2 class="label" id="contact-t">Booking — Contact</h2>
+        <a class="contact-mail" href={`mailto:${site.email}`} data-reveal>
+          <span>{site.email}</span>
+        </a>
+        <ul class="socials">
+          {
+            socials.map((s, i) => (
+              <li data-reveal>
+                <a href={s.url} target="_blank" rel="noopener">
+                  <span class="mono">0{i + 1}</span>
+                  <span class="socials-name">{s.label}</span>
+                  <span class="socials-arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="28" height="28">
+                      <path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.5" />
+                    </svg>
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </main>
+
+    <footer class="ftr">
+      <img src="/logo.svg" alt="Nómadas" width="906" height="182" class="ftr-logo" />
+      <div class="ftr-row">
+        <p class="label mono">{site.base} — {site.coords}</p>
+        <p class="label">© {new Date().getFullYear()} Nómadas</p>
+        <a class="label" href="#top">Volver arriba</a>
+      </div>
+    </footer>
+
+    <script>
+      import '../scripts/motion.ts';
+    </script>
+  </body>
+</html>
