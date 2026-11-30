@@ -848,9 +848,9 @@ a:hover .arrow-link::after,
 .mixes {
   border-top: 1px solid var(--line-strong);
 }
-.mix a {
+.mix {
   display: grid;
-  grid-template-columns: 56px 1fr auto;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
   align-items: center;
   gap: 24px;
   padding: 32px 0;
@@ -876,39 +876,114 @@ a:hover .arrow-link::after,
   text-transform: uppercase;
 }
 .mix-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 24px;
   font-size: 13px;
 }
-.wave {
+
+/* Forma de onda: la de abajo es la base, la de arriba se recorta según el avance */
+.wave-wrap {
+  position: relative;
   width: 100%;
   max-width: 560px;
   height: 32px;
   margin-top: 8px;
-  fill: var(--line-strong);
+  cursor: pointer;
+  --p: 0%;
 }
-.wave rect {
+.wave {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--line-strong);
   transition: fill var(--fast) var(--ease);
 }
-.mix a:hover .wave rect {
-  transition-delay: calc(var(--i) * 8ms);
-}
-/* Barrido de reproducción: las barras se encienden de izquierda a derecha */
-.mix a:hover .wave rect {
-  fill: var(--hueso);
-}
-.mix a:hover .wave rect:nth-child(n + 24) {
+.wave--on {
   fill: var(--magenta);
+  clip-path: inset(0 calc(100% - var(--p)) 0 0);
 }
-.mix a:hover .wave rect:nth-child(n + 48) {
-  fill: var(--violeta);
+.mix:hover .wave:not(.wave--on) {
+  fill: rgb(237 234 228 / 0.5);
+}
+.mix-time {
+  font-size: 13px;
+}
+
+.mix-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16px;
 }
 .mix-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 12px 20px;
+  border: 1px solid var(--hueso);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  transition:
+    background-color var(--fast) var(--ease),
+    color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease);
+}
+.mix-play:hover {
+  background: var(--hueso);
+  color: var(--noche);
+}
+.mix-play:active {
+  transform: scale(0.98);
+}
+.mix-icon {
+  width: 10px;
+  height: 12px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.mix.is-playing .mix-play {
+  background: var(--magenta);
+  border-color: var(--magenta);
+  color: var(--noche);
+}
+.mix.is-playing .mix-icon {
+  clip-path: none;
+  background: linear-gradient(90deg, currentColor 0 35%, transparent 35% 65%, currentColor 65% 100%);
+}
+.mix.is-playing .mix-title {
+  color: var(--magenta);
+}
+.mix-sc {
   transition: color var(--fast) var(--ease);
 }
-.mix a:hover .mix-play {
+.mix-sc:hover {
   color: var(--magenta);
+}
+
+/* Reproductor de SoundCloud: oculto; solo aparece si el navegador no deja darle play desde la web */
+.mix-embed {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.mix-embed iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.mix-embed.is-visible {
+  position: static;
+  width: 100%;
+  max-width: 560px;
+  height: 120px;
+  margin-top: 8px;
+  opacity: 1;
+  pointer-events: auto;
 }
 
 @media (max-width: 900px) {
@@ -919,11 +994,14 @@ a:hover .arrow-link::after,
   .music-side {
     position: static;
   }
-  .mix a {
-    grid-template-columns: 40px 1fr;
+  .mix {
+    grid-template-columns: 40px minmax(0, 1fr);
   }
-  .mix-play {
+  .mix-actions {
     grid-column: 2;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
   }
 }
 

@@ -71,18 +71,18 @@ export const liveSets: {
   { venue: 'B2B hasta el amanecer', place: 'Club — Córdoba', date: '30.11.2025', length: '4 h 40 min', light: 'club', image: 'pantalla-club', url: 'https://www.youtube.com/' },
 ];
 
-// Music: temas de Nómadas. "credit" es la línea chica debajo del título.
-// url: pegá acá el link de SoundCloud / Spotify de cada tema.
+// Music: temas de Nómadas. Suenan con el reproductor de SoundCloud, manejado desde la web.
+// url: link del tema en SoundCloud (si es privado, con su código s-…), sin ?in= ni utm.
 export const music: {
   n: string;
   title: string;
   credit: string;
   url: string;
 }[] = [
-  { n: '01', title: 'Time for Magic', credit: 'Nómadas', url: 'https://soundcloud.com/' },
-  { n: '02', title: 'Bang Bang', credit: 'Nómadas feat. Mad Lads', url: 'https://soundcloud.com/' },
-  { n: '03', title: 'Pump Up the Stereo', credit: 'Nómadas', url: 'https://soundcloud.com/' },
-  { n: '04', title: 'I Want to Kill Everybody', credit: 'Skrillex — Nómadas remix', url: 'https://soundcloud.com/' },
+  { n: '01', title: 'Time for Magic', credit: 'Nómadas', url: 'https://soundcloud.com/nomadasofc/nomadas-time-for-magic/s-dD42nvNW957' },
+  { n: '02', title: 'Let It Roll', credit: 'Nómadas', url: 'https://soundcloud.com/nomadasofc/nomadas-let-it-roll/s-1uJjWdpQm29' },
+  { n: '03', title: 'Pump Up the Stereo', credit: 'Nómadas', url: 'https://soundcloud.com/nomadasofc/nomadas-pump-up-the-stereo/s-tJFRwZrlbO3' },
+  { n: '04', title: 'Control Your Body', credit: 'Nómadas — Original mix', url: 'https://soundcloud.com/nomadasofc/control-your-body-original-mix/s-8IFoXi1IVkG' },
 ];
 
 export const platforms = [

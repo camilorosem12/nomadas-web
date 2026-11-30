@@ -223,7 +223,7 @@ const ogImage = await getImage({ src: retrato, width: 1200, format: 'jpg' });
       <section class="section music" id="music" aria-labelledby="music-t">
         <div class="music-side">
           <h2 class="display" id="music-t"><span class="mask"><span data-reveal-line>Music</span></span></h2>
-          <p class="music-intro">Temas y remixes de Nómadas, del melodic techno al peak time.</p>
+          <p class="music-intro">Temas de Nómadas, del melodic techno al peak time. Dale play y escuchalos acá.</p>
           <ul class="platforms">
             {platforms.map((p) => <li><a class="arrow-link" href={p.url} target="_blank" rel="noopener">{p.label}</a></li>)}
           </ul>
@@ -231,20 +231,39 @@ const ogImage = await getImage({ src: retrato, width: 1200, format: 'jpg' });
         <ol class="mixes">
           {
             music.map((m) => (
-              <li class="mix" data-reveal>
-                <a href={m.url} target="_blank" rel="noopener">
-                  <span class="mix-n mono">{m.n}</span>
-                  <span class="mix-body">
-                    <span class="mix-title">{m.title}</span>
-                    <span class="mix-meta mono">{m.credit}</span>
-                    <svg class="wave" viewBox="0 0 288 32" preserveAspectRatio="none" aria-hidden="true">
-                      {wave(m.title).map((v, i) => (
-                        <rect x={i * 4} y={16 - v * 16} width="2" height={v * 32} style={`--i:${i}`} />
-                      ))}
-                    </svg>
-                  </span>
-                  <span class="mix-play label">Escuchar</span>
-                </a>
+              <li class="mix" data-reveal data-mix data-sc={m.url}>
+                <span class="mix-n mono">{m.n}</span>
+                <div class="mix-body">
+                  <h3 class="mix-title">{m.title}</h3>
+                  <p class="mix-meta mono">{m.credit}</p>
+                  <div
+                    class="wave-wrap"
+                    data-seek
+                    role="slider"
+                    tabindex="0"
+                    aria-label={`Posición en ${m.title}`}
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                    aria-valuenow="0"
+                  >
+                    {[false, true].map((on) => (
+                      <svg class:list={['wave', on && 'wave--on']} viewBox="0 0 288 32" preserveAspectRatio="none" aria-hidden="true">
+                        {wave(m.title).map((v, i) => (
+                          <rect x={i * 4} y={16 - v * 16} width="2" height={v * 32} />
+                        ))}
+                      </svg>
+                    ))}
+                  </div>
+                  <p class="mix-time mono" aria-live="off"><span data-cur>0:00</span> / <span data-dur>--:--</span></p>
+                  <div class="mix-embed" data-embed></div>
+                </div>
+                <div class="mix-actions">
+                  <button class="mix-play" type="button" data-play aria-label={`Escuchar ${m.title}`}>
+                    <span class="mix-icon" aria-hidden="true"></span>
+                    <span data-play-label>Escuchar</span>
+                  </button>
+                  <a class="arrow-link mix-sc" href={m.url} target="_blank" rel="noopener">SoundCloud</a>
+                </div>
               </li>
             ))
           }
@@ -364,6 +383,7 @@ const ogImage = await getImage({ src: retrato, width: 1200, format: 'jpg' });
 
     <script>
       import '../scripts/motion.ts';
+      import '../scripts/player.ts';
     </script>
   </body>
 </html>
