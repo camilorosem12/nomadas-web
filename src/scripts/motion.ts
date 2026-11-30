@@ -205,7 +205,7 @@ if (motionOK) {
     gsap.fromTo(bioImg, { yPercent: -6 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '#bio', start: 'top bottom', end: 'bottom top', scrub: true } });
   }
 
-  /* ---------- Tour: filas en cascada + foto que sigue al cursor ---------- */
+  /* ---------- Tour: filas en cascada ---------- */
   const rows = $$('[data-tour-row]');
   gsap.from(rows, {
     opacity: 0,
@@ -215,29 +215,6 @@ if (motionOK) {
     stagger: 0.07,
     scrollTrigger: { trigger: '[data-tour]', start: 'top 80%' },
   });
-
-  const follow = $('[data-tour-follow]');
-  const followImg = follow?.querySelector('img');
-  if (follow && followImg && matchMedia('(hover: hover) and (min-width: 1101px)').matches) {
-    const xTo = gsap.quickTo(follow, 'x', { duration: 0.6, ease: 'power3.out' });
-    const yTo = gsap.quickTo(follow, 'y', { duration: 0.6, ease: 'power3.out' });
-    const rTo = gsap.quickTo(follow, 'rotation', { duration: 0.8, ease: 'power3.out' });
-    let lastX = 0;
-    addEventListener('mousemove', (e) => {
-      xTo(e.clientX + 32);
-      yTo(e.clientY - 160);
-      rTo(gsap.utils.clamp(-8, 8, (e.clientX - lastX) * 0.4));
-      lastX = e.clientX;
-    });
-    rows.forEach((row) => {
-      row.addEventListener('mouseenter', () => {
-        const src = row.dataset.img;
-        if (src && followImg.getAttribute('src') !== src) followImg.src = src;
-        gsap.to(follow, { opacity: 1, scale: 1, duration: 0.5, ease: EASE });
-      });
-      row.addEventListener('mouseleave', () => gsap.to(follow, { opacity: 0, scale: 0.92, duration: 0.4, ease: EASE }));
-    });
-  }
 
   // Recalcular cuando cargan las fuentes e imágenes
   document.fonts?.ready.then(() => ScrollTrigger.refresh());

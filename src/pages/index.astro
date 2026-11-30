@@ -23,12 +23,6 @@ const photos: Record<Photo, ImageMetadata> = {
   atardecer,
 };
 
-// Foto que aparece al pasar el mouse por una fecha, según la luz del lugar
-const lightPhoto = { atardecer: terraza, club, madrugada };
-const hoverSrc: Record<string, string> = {};
-for (const [k, img] of Object.entries(lightPhoto)) {
-  hoverSrc[k] = (await getImage({ src: img, width: 520, format: 'webp' })).src;
-}
 const lightLabel = { atardecer: 'Atardecer', club: 'Club', madrugada: 'Madrugada' };
 
 // Forma de onda fija por mix (decorativa pero estable: siempre igual para el mismo título)
@@ -191,7 +185,7 @@ const ogImage = await getImage({ src: retrato, width: 1200, format: 'jpg' });
         <ol class="tour-list" data-tour>
           {
             tour.map((t) => (
-              <li class={`tour-row tour-row--${t.light}`} data-tour-row data-img={hoverSrc[t.light]}>
+              <li class={`tour-row tour-row--${t.light}`} data-tour-row>
                 <span class="tour-date mono">
                   {t.date}
                   <span class="tour-day">{t.day}</span>
@@ -217,7 +211,6 @@ const ogImage = await getImage({ src: retrato, width: 1200, format: 'jpg' });
             ))
           }
         </ol>
-        <div class="tour-follow" aria-hidden="true" data-tour-follow><img alt="" /></div>
       </section>
 
       <!-- MUSIC -->
