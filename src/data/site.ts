@@ -41,7 +41,16 @@ export const tour: {
   { date: '10.01', day: 'Sáb', city: 'PDE', cityFull: 'Punta del Este', venue: 'Club — La Barra', hours: '02:00 → 06:00', light: 'club', status: 'tickets', url: '#' },
 ];
 
-export type Photo = 'retrato-bn' | 'cabina-bn' | 'club' | 'madrugada' | 'terraza' | 'atardecer';
+export type Photo =
+  | 'retrato-bn'
+  | 'cabina-bn'
+  | 'club'
+  | 'madrugada'
+  | 'terraza'
+  | 'atardecer'
+  | 'pantalla-roja'
+  | 'pantalla-club'
+  | 'club-azul';
 
 export const tourYear = '2026 — 2027';
 
@@ -53,12 +62,13 @@ export const liveSets: {
   length: string;
   light: Light;
   image: Photo;
+  pos?: string; // encuadre de la foto (object-position)
   url: string;
 }[] = [
-  { venue: 'Open to close', place: 'Club — Buenos Aires', date: '05.07.2026', length: '6 h 10 min', light: 'club', image: 'club', url: 'https://www.youtube.com/' },
+  { venue: 'Open to close', place: 'Club — Buenos Aires', date: '05.07.2026', length: '6 h 10 min', light: 'madrugada', image: 'pantalla-roja', url: 'https://www.youtube.com/' },
   { venue: 'Sunset session', place: 'Terraza — Palermo', date: '22.03.2026', length: '3 h 05 min', light: 'atardecer', image: 'terraza', url: 'https://www.youtube.com/' },
-  { venue: 'Peak time', place: 'Club — Rosario', date: '14.02.2026', length: '2 h 30 min', light: 'madrugada', image: 'cabina-bn', url: 'https://www.youtube.com/' },
-  { venue: 'B2B hasta el amanecer', place: 'Club — Córdoba', date: '30.11.2025', length: '4 h 40 min', light: 'madrugada', image: 'madrugada', url: 'https://www.youtube.com/' },
+  { venue: 'Peak time', place: 'Club — Rosario', date: '14.02.2026', length: '2 h 30 min', light: 'club', image: 'club-azul', pos: '66% 50%', url: 'https://www.youtube.com/' },
+  { venue: 'B2B hasta el amanecer', place: 'Club — Córdoba', date: '30.11.2025', length: '4 h 40 min', light: 'club', image: 'pantalla-club', url: 'https://www.youtube.com/' },
 ];
 
 // Music: temas de Nómadas. "credit" es la línea chica debajo del título.

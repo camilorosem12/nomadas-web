@@ -511,7 +511,7 @@ a:hover .arrow-link::after,
   position: relative;
   min-height: 100svh;
   display: grid;
-  grid-template-columns: minmax(240px, 28vw) 1fr;
+  grid-template-columns: clamp(300px, 28vw, 440px) minmax(0, 1fr);
   align-items: center;
   overflow: hidden;
 }

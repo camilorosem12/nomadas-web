@@ -13,6 +13,9 @@ import club from '../assets/img/club.jpg';
 import madrugada from '../assets/img/madrugada.jpg';
 import terraza from '../assets/img/terraza.jpg';
 import atardecer from '../assets/img/atardecer.jpg';
+import pantallaRoja from '../assets/img/pantalla-roja.jpg';
+import pantallaClub from '../assets/img/pantalla-club.jpg';
+import clubAzul from '../assets/img/club-azul.jpg';
 
 const photos: Record<Photo, ImageMetadata> = {
   'retrato-bn': retrato,
@@ -21,6 +24,9 @@ const photos: Record<Photo, ImageMetadata> = {
   madrugada,
   terraza,
   atardecer,
+  'pantalla-roja': pantallaRoja,
+  'pantalla-club': pantallaClub,
+  'club-azul': clubAzul,
 };
 
 const lightLabel = { atardecer: 'Atardecer', club: 'Club', madrugada: 'Madrugada' };
@@ -254,7 +260,7 @@ const ogImage = await getImage({ src: retrato, width: 1200, format: 'jpg' });
 
         <a class={`set set--featured set--${featured.light}`} href={featured.url} target="_blank" rel="noopener" data-set>
           <div class="set-img" data-clip>
-            <Image src={photos[featured.image]} alt="" widths={[800, 1200]} sizes="(max-width: 900px) 100vw, 60vw" />
+            <Image src={photos[featured.image]} alt="" style={featured.pos ? `object-position:${featured.pos}` : undefined} widths={[800, 1200]} sizes="(max-width: 900px) 100vw, 60vw" />
           </div>
           <div class="set-info">
             <p class="mono set-date">{featured.date}</p>
@@ -272,7 +278,7 @@ const ogImage = await getImage({ src: retrato, width: 1200, format: 'jpg' });
             restSets.map((s) => (
               <a class={`set set--${s.light}`} href={s.url} target="_blank" rel="noopener" data-set>
                 <div class="set-img" data-clip>
-                  <Image src={photos[s.image]} alt="" widths={[480, 800]} sizes="(max-width: 900px) 100vw, 33vw" />
+                  <Image src={photos[s.image]} alt="" style={s.pos ? `object-position:${s.pos}` : undefined} widths={[480, 800]} sizes="(max-width: 900px) 100vw, 33vw" />
                 </div>
                 <div class="set-info">
                   <p class="mono set-date">{s.date}</p>
